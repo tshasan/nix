@@ -67,6 +67,7 @@
       home-manager.users.${self.lib.user.username}.imports = [
         self.homeModules.user
         self.homeModules.desktopHome
+        self.homeModules.vinegar
       ];
 
       system.stateVersion = "25.11";
