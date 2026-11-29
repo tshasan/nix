@@ -24,6 +24,7 @@ _: {
             # falls back to winewayland. The prefix also sets
             # HKCU\Software\Wine\Drivers\Graphics = "wayland".
             DISPLAY = "";
+            WINEDEBUG = "-all";
           };
         };
       };
