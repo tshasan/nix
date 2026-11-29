@@ -92,6 +92,9 @@ _: {
         font-antialiasing = "rgba";
         font-rgba-order = "rgb";
       };
+      # Needed for the 1.25× scale. Studio runs on winewayland (see
+      # home/vinegar.nix), so xwayland-native-scaling isn't needed.
+      dconf.settings."org/gnome/mutter".experimental-features = [ "scale-monitor-framebuffer" ];
 
       programs = {
         # The known-good baseline in MONITOR.md: 4K@165 VRR at 1.25× in SDR,
