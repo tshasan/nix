@@ -92,9 +92,12 @@ _: {
         font-antialiasing = "rgba";
         font-rgba-order = "rgb";
       };
-      # Needed for the 1.25× scale. Studio runs on winewayland (see
-      # home/vinegar.nix), so xwayland-native-scaling isn't needed.
-      dconf.settings."org/gnome/mutter".experimental-features = [ "scale-monitor-framebuffer" ];
+      # Fractional scaling, plus native-resolution XWayland so Wine apps (Roblox
+      # Studio, see home/vinegar.nix) are sharp on the 2x monitor.
+      dconf.settings."org/gnome/mutter".experimental-features = [
+        "scale-monitor-framebuffer"
+        "xwayland-native-scaling"
+      ];
 
       programs = {
         # The known-good baseline in MONITOR.md: 4K@165 VRR at 1.25× in SDR,

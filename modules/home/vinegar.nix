@@ -1,8 +1,9 @@
 _: {
-  # Roblox Studio through Vinegar (Wine). Studio uses Wine's Wayland driver,
-  # not XWayland, so GNOME's per-monitor scale reaches Studio directly and
-  # Studio stays sharp on the 4K (2x) and 1440p (1x) monitors without a fixed
-  # Wine DPI.
+  # Roblox Studio through Vinegar (Wine), on X11 (XWayland). Wine's Wayland
+  # driver doesn't show Studio's Vulkan viewport, which is a child window. For
+  # the 2x monitor, GNOME's xwayland-native-scaling (desktop home.nix) is paired
+  # with LogPixels = 192 in the Studio prefix (HKCU\Control Panel\Desktop).
+  # Vinegar 1.9 has no config key for registry values.
   flake.homeModules.vinegar =
     { pkgs, ... }:
     let
@@ -18,14 +19,7 @@ _: {
         enable = true;
         settings.studio = {
           discord_rpc = false;
-          renderer = "Vulkan";
-          env = {
-            # With DISPLAY empty, Wine's X11 driver can't connect and Wine
-            # falls back to winewayland. The prefix also sets
-            # HKCU\Software\Wine\Drivers\Graphics = "wayland".
-            DISPLAY = "";
-            WINEDEBUG = "-all";
-          };
+          env.WINEDEBUG = "-all";
         };
       };
 
