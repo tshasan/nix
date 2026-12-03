@@ -1,0 +1,34 @@
+{
+  "lastChangelogVersion": "1.7.0",
+  "defaultProvider": "openrouter",
+  "defaultModel": "google/gemini-4-neon",
+  "modelThinkingLevels": {
+    "openrouter/deepseek/deepseek-v4.1-flash-1017": "max",
+    "openrouter/~deepseek/deepseek-flash-latest": "max",
+    "openrouter/google/gemini-4-neon": "xhigh"
+  },
+  "packages": [
+    "npm:pi-mcp-adapter",
+    "npm:pi-web-access",
+    "npm:pi-init",
+    "npm:pi-cache-optimizer",
+    "npm:pi-session-name",
+    "npm:@lanlance/pi-recap",
+    "npm:@mohndoe/pi-atlas",
+    "npm:@narumitw/pi-goal",
+    "npm:@narumitw/pi-plan-mode",
+    "npm:pi-dsml",
+    "npm:statusline-pi"
+  ],
+  "extensions": [
+    "-builtin:mcp"
+  ],
+  "defaultTools": [
+    "+codemode"
+  ],
+  "enabledModels": [
+    "openrouter/google/gemini-4-neon",
+    "openrouter/deepseek/deepseek-v4.1-flash-1017",
+    "openrouter/moonshotai/kimi-k2.7-code"
+  ]
+}

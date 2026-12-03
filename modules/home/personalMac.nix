@@ -3,7 +3,6 @@
   flake.homeModules.personalMac =
     {
       config,
-      lib,
       pkgs,
       ...
     }:
@@ -41,24 +40,16 @@
           "${config.home.homeDirectory}/.npm-global/bin"
         ];
 
-        # Live symlinks to the checkout so pi settings and patches survive
-        # `pi update` without needing a home-manager switch.
+        # This Mac's own MCP servers, kept out of the shareable pi config.
         file =
           let
             piFiles = "${config.home.homeDirectory}/${self.lib.user.flakeCheckout}/modules/files/macos/pi";
           in
-          lib.genAttrs
-            [
-              "settings.json"
-              "models.json"
-              "mcp.json"
-              "mcp-adapter.json"
-              "model-router.json"
-              "patches"
-            ]
-            (name: {
-              source = config.lib.file.mkOutOfStoreSymlink "${piFiles}/${name}";
-            });
+          {
+            ".pi/agent/mcp.json".source = config.lib.file.mkOutOfStoreSymlink "${piFiles}/mcp.json";
+            ".pi/agent/mcp-adapter.json".source =
+              config.lib.file.mkOutOfStoreSymlink "${piFiles}/mcp-adapter.json";
+          };
       };
 
       programs = {

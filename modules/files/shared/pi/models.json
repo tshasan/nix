@@ -1,0 +1,59 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "openrouter": {
+      "modelOverrides": {
+        "deepseek/deepseek-v4.1-flash-1017": {
+          "compat": {
+            "openRouterRouting": {
+              "order": [
+                "tenstorrent/fp8",
+                "pearl-research/fp8",
+                "pareto-inference/fp8",
+                "deepinfra/fp8"
+              ],
+              "quantizations": [
+                "fp8",
+                "bf16"
+              ],
+              "allow_fallbacks": true,
+              "require_parameters": true
+            }
+          },
+          "cost": {
+            "input": 0.054,
+            "output": 0.3,
+            "cacheRead": 0.002,
+            "cacheWrite": 0
+          },
+          "maxTokens": 131072
+        },
+        "~deepseek/deepseek-flash-latest": {
+          "compat": {
+            "openRouterRouting": {
+              "order": [
+                "tenstorrent/fp8",
+                "pearl-research/fp8",
+                "pareto-inference/fp8",
+                "deepinfra/fp8"
+              ],
+              "quantizations": [
+                "fp8",
+                "bf16"
+              ],
+              "allow_fallbacks": true,
+              "require_parameters": true
+            }
+          },
+          "cost": {
+            "input": 0.054,
+            "output": 0.3,
+            "cacheRead": 0.002,
+            "cacheWrite": 0
+          },
+          "maxTokens": 131072
+        }
+      }
+    }
+  }
+}

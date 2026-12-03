@@ -45,6 +45,43 @@
           ];
 
         sessionPath = [ "${config.home.homeDirectory}/.cargo/bin" ];
+
+        # Pi's config files are live symlinks to the checkout because pi writes
+        # settings.json and agents itself (/model, pi install, /workers); the bundled example
+        # extensions are pinned to the installed pi. auth.json and sessions
+        # stay local to each machine.
+        file =
+          let
+            piFiles = "${config.home.homeDirectory}/${self.lib.user.flakeCheckout}/modules/files/shared/pi";
+            piExamples = "${
+              inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default
+            }/lib/pi/node_modules/@earendil-works/pi-coding-agent/examples/extensions";
+          in
+          lib.genAttrs'
+            [
+              "settings.json"
+              "models.json"
+              "AGENTS.md"
+              "agents"
+              "extensions/workers.ts"
+            ]
+            (
+              name:
+              lib.nameValuePair ".pi/agent/${name}" {
+                source = config.lib.file.mkOutOfStoreSymlink "${piFiles}/${name}";
+              }
+            )
+          // {
+            ".pi/agent/extensions/subagent".source = "${piExamples}/subagent";
+            ".pi/agent/extensions/permission-gate.ts".source = "${piExamples}/permission-gate.ts";
+            ".pi/agent/extensions/todo.ts".source = "${piExamples}/todo.ts";
+            ".pi/agent/extensions/questionnaire.ts".source = "${piExamples}/questionnaire.ts";
+            ".pi/agent/extensions/git-checkpoint.ts".source = "${piExamples}/git-checkpoint.ts";
+            ".pi/agent/prompts" = {
+              source = "${piExamples}/subagent/prompts";
+              recursive = true;
+            };
+          };
       };
 
       programs = {
