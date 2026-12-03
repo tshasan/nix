@@ -23,7 +23,8 @@ return {
     keys = {
       { "<leader>rd", "<cmd>CodeDiff<cr>", desc = "Uncommitted changes (Claude's edits)" },
       { "<leader>rc", "<cmd>CodeDiff HEAD~1 HEAD<cr>", desc = "Last commit" },
-      { "<leader>rm", "<cmd>CodeDiff origin/main...<cr>", desc = "Branch vs origin/main (Phabricator patch)" },
+      { "<leader>rm", "<cmd>CodeDiff origin/main...<cr>", desc = "Branch vs origin/main" },
+      { "<leader>rh", "<cmd>CodeDiff history origin/main..HEAD --reverse<cr>", desc = "My commits, oldest first" },
       { "<leader>gd", "<cmd>CodeDiff<cr>", desc = "CodeDiff" },
     },
     opts = {
