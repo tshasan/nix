@@ -92,6 +92,10 @@
             "signon.autofillForms" = false;
             "signon.firefoxRelay.feature" = "disabled";
 
+            # Post-quantum hybrid key exchange (X25519MLKEM768) for TLS and HTTP/3
+            "security.tls.enable_kyber" = true;
+            "network.http.http3.enable_kyber" = true;
+
             # DRM (Netflix, Spotify web)
             "media.eme.enabled" = true;
             "media.gmp-widevinecdm.enabled" = true;
