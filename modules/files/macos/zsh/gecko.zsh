@@ -163,8 +163,9 @@ EOF
   rm -rf "$profile/startupCache"
 
   # Builds from different worktrees share these profiles, so an older one would
-  # otherwise trip the profile downgrade prompt.
-  mach run --profile "$profile" -allow-downgrade "$@"
+  # otherwise trip the profile downgrade prompt. It goes after -- because mach
+  # would otherwise parse it as `-a llow-downgrade`, its app data dir option.
+  mach run --profile "$profile" "$@" -- -allow-downgrade
 }
 
 alias mrai="mr nightly"
