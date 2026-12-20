@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "openrouter",
   "defaultModel": "google/gemini-4-neon",
   "modelThinkingLevels": {
@@ -30,5 +30,13 @@
     "openrouter/google/gemini-4-neon",
     "openrouter/deepseek/deepseek-v4.1-flash-1017",
     "openrouter/moonshotai/kimi-k2.7-code"
-  ]
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-cache-optimizer\",\"scope\":\"user\"}": "2.10.13",
+    "{\"source\":\"npm:@mohndoe/pi-atlas\",\"scope\":\"user\"}": "0.2.1",
+    "{\"source\":\"npm:@narumitw/pi-goal\",\"scope\":\"user\"}": "0.56.0",
+    "{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.66.0"
+  }
 }
