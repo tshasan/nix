@@ -53,6 +53,27 @@
       };
 
       programs = {
+        # Apple's /etc/ssh/crypto.conf puts plain ecdh-sha2-nistp256 first, so
+        # without this the system ssh skips the hybrids whenever the server
+        # also offers P-256 (GitHub does). Same KEX policy as common/ssh.nix.
+        ssh = {
+          enable = true;
+          enableDefaultConfig = false;
+          settings = {
+            "github.com" = {
+              User = "git";
+              IdentityFile = "~/.ssh/id_ed25519";
+              AddKeysToAgent = "yes";
+              UseKeychain = "yes";
+            };
+            "*".KexAlgorithms = builtins.concatStringsSep "," [
+              "mlkem768x25519-sha256"
+              "sntrup761x25519-sha512"
+              "sntrup761x25519-sha512@openssh.com"
+            ];
+          };
+        };
+
         git = {
           enable = true;
           lfs.enable = true;
