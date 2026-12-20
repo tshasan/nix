@@ -98,7 +98,7 @@ _: {
           MOZ_ENABLE_WAYLAND = "1";
           MOZ_DISABLE_RDD_SANDBOX = "1";
         };
-        systemPackages = [ pkgs.nvtopPackages.nvidia ];
+        systemPackages = [ pkgs.nvtop ];
         # Unconnected NCT6799 thermistor inputs and PCH registers that read
         # noise (AUXTIN5 floats near 110 °C), plus the unwired intrusion switch.
         etc."sensors.d/desktop.conf".text = ''
