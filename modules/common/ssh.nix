@@ -19,7 +19,7 @@ let
     "hmac-sha2-256-etm@openssh.com"
   ];
   # ML-DSA-44 hybrid preferred. Plain Ed25519 stays only until every client
-  # (forge's callers, the Macs) has an ML-DSA key; then drop the Ed25519 lines.
+  # (the Macs) has an ML-DSA key; then drop the Ed25519 lines.
   keyAlgorithms = [
     "ssh-mldsa44-ed25519"
     "ssh-mldsa44-ed25519-cert"
