@@ -189,9 +189,6 @@
 
           "application/pdf" = "org.pwmt.zathura.desktop";
 
-          "application/x-bittorrent" = "org.qbittorrent.qBittorrent.desktop";
-          "x-scheme-handler/magnet" = "org.qbittorrent.qBittorrent.desktop";
-
           "inode/directory" = "nemo.desktop";
 
           "text/plain" = "nvim.desktop";

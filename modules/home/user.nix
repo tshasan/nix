@@ -17,7 +17,6 @@
         self.homeModules.desktop
         self.homeModules.gnome
         self.homeModules.theming
-        self.homeModules.qbittorrent
         self.homeModules.nvim
       ];
 
